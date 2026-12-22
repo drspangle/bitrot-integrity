@@ -4,6 +4,8 @@
 
 ## Why we built it
 
+**Windows does not provide this kind of bitrot detection by default on NTFS.** On an ordinary NTFS volume, Windows does not automatically keep a checksum of every file's contents and periodically reread those files to compare them with a saved reference. Putting NTFS on a redundant Storage Spaces pool still leaves that gap.
+
 Imagine opening an archive you last used two years ago. Windows can still read the file. The storage pool reports healthy. Every backup from the last six months contains the same damaged bytes. When did they change, and which copy can you trust?
 
 That gap is why we built Bitrot Integrity. Disk health, redundancy and file history answer different questions. Parity can help a pool survive a failed drive. A healthy status alone cannot tell you whether the contents of an old file still match what you saved. Synchronization can faithfully copy a damaged version to another location. By the time someone notices, the last good backup might have expired.
@@ -13,6 +15,12 @@ The goal is to **shorten the time between silent corruption and discovery**. Rec
 A large collection can take days to read. Nobody should have to launch a manual checksum job every weekend or review a successful report every morning. A configurable scan window spreads the work out. Checkpoints survive restarts. The dashboard shows whether the rotation is keeping up. A single slow night stays quiet.
 
 **Detection is the protection this tool provides.** It cannot prevent a bit from flipping, prove the first copy was sound or reconstruct missing data. Keep independent, versioned backups with retention longer than your verification interval plus time to investigate. Test a restore.
+
+### What about built-in Windows protection?
+
+Windows has other integrity features. [Microsoft's filesystem comparison](https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview) describes how ReFS can detect corruption and use redundant copies from Storage Spaces for repair. ReFS checksums metadata automatically. For file contents, [ReFS integrity streams](https://learn.microsoft.com/en-us/windows-server/storage/refs/integrity-streams) are optional and disabled by default. Check what is enabled on your storage before choosing a tool.
+
+Bitrot Integrity is for people who want recurring file-content checks on an existing NTFS library without reformatting it or migrating to another filesystem.
 
 ## What happens to a file
 
