@@ -2,6 +2,8 @@
 
 **Find silent changes in long-lived files while you still have time to recover a good copy.** A Windows file integrity monitor for local NTFS volumes, including Storage Spaces.
 
+> **Windows testers wanted.** Can you try a [clean installation](docs/windows-testing.md) on a spare PC or VM? We need results on standalone NTFS and Storage Spaces. [Report a pass, failure or partial result](https://github.com/drspangle/bitrot-integrity/issues/new?template=windows-test.yml). The [contributor guide](CONTRIBUTING.md) explains how your evidence informs a stable release.
+
 ## Why we built it
 
 **Windows does not provide this kind of bitrot detection by default on NTFS.** On an ordinary NTFS volume, Windows does not automatically keep a checksum of every file's contents and periodically reread those files to compare them with a saved reference. Putting NTFS on a redundant Storage Spaces pool still leaves that gap.

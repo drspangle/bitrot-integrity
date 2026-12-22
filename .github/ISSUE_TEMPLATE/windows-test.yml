@@ -1,0 +1,79 @@
+name: Windows preview test report
+description: Report a successful, failed or partial installation on a separate Windows environment.
+title: "[Windows test] "
+labels: ["field test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow the [test plan](https://github.com/drspangle/bitrot-integrity/blob/main/docs/windows-testing.md). Use one report per build and environment. Update it as later checks finish. **This form is public.** Do not paste raw logs, paths, machine or disk IDs, credentials, databases or configurations.
+  - type: input
+    id: revision
+    attributes:
+      label: Tested tag or commit
+      placeholder: v0.1.0-preview.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows edition and build, Python version, PowerShell version
+      placeholder: Windows 11 Pro build XXXXX, Python 3.13.x x64, Windows PowerShell 5.1
+    validations:
+      required: true
+  - type: dropdown
+    id: machine
+    attributes:
+      label: Installation environment
+      options:
+        - Fresh physical machine
+        - Fresh virtual machine
+        - Existing installation or other
+    validations:
+      required: true
+  - type: dropdown
+    id: storage
+    attributes:
+      label: Storage
+      options:
+        - Standalone fixed NTFS
+        - NTFS on Storage Spaces
+        - Other or unknown
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Overall result
+      options:
+        - Passed all stages
+        - Passed tested stages only
+        - Failed
+        - Blocked before testing
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Stage results and observations
+      description: For each attempted stage record pass, fail or blocked and the observed evidence. Leave untested stages marked.
+      value: |
+        A. Preflight, four tasks, dashboard and one-file inventory — untested
+        B. Scheduled baseline and restart persistence — untested
+        C. Unchanged file verified without a warning — untested
+        D. Same-size change detected and sample left intact — untested
+        E. Removal and task cleanup — untested
+    validations:
+      required: true
+  - type: textarea
+    id: problems
+    attributes:
+      label: Failures, workarounds or confusing instructions
+      description: Include the step, expected behavior, actual behavior and sanitized error type. Mention any deviations from the plan.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before posting
+      options:
+        - label: I reviewed the report for sensitive information and recorded only results I observed.
+          required: true

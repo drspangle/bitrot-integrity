@@ -13,3 +13,7 @@
 !/app/*.ps1
 !/tests/
 !/tests/*.py
+!/CONTRIBUTING.md
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/windows-test.yml
