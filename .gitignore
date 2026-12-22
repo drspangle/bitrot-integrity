@@ -1,0 +1,15 @@
+# Only reviewed source, tests, documentation and the blank example belong in Git.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/Install.ps1
+!/Set-Email.ps1
+!/settings.example.json
+!/docs/
+!/docs/*.md
+!/app/
+!/app/*.py
+!/app/*.ps1
+!/tests/
+!/tests/*.py

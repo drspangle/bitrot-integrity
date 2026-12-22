@@ -1,0 +1,17 @@
+{
+  "scan_root": null,
+  "exclude": [],
+  "exclude_extensions": [],
+  "scan_start_hour": 1,
+  "scan_end_hour": 7,
+  "bytes_per_second": 100000000,
+  "verification_days": 30,
+  "quiet_seconds": 86400,
+  "inventory_workers": 4,
+  "initial_workers": 2,
+  "background_io": true,
+  "pause_when_busy": false,
+  "dashboard_port": 8765,
+  "independent_backup_dir": null,
+  "backup_keep": 14
+}
